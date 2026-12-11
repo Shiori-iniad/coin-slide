@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>結果</title>
+</head>
+<body>
+  <h1 id="result-text">結果表示</h1>
+  <a href="index.html">スタート画面に戻る</a>
+
+  <script>
+    // URLの「?winner=...」を読み取って画面に表示する
+    const params = new URLSearchParams(window.location.search);
+    document.getElementById('result-text').textContent = params.get('winner') || 'ゲーム終了';
+  </script>
+</body>
+</html>
