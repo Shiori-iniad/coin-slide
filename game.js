@@ -1,5 +1,3 @@
-
-
 // 1. URLから設定を受け取る（マス: 6〜20, コイン: 1〜8）
 const params = new URLSearchParams(window.location.search);
 const mode = params.get('mode') || 'cpu';       // 'cpu' or 'pvp'
@@ -21,7 +19,7 @@ let coins = [];
 let currentPlayer = 1; // 1: プレイヤー1, 2: プレイヤー2 または CPU
 let selectedCoinIndex = null;
 
-// 2. 初期盤面の生成（条件「偶数コインの上限 <= すぐ右の奇数コインの上限」を満たす）
+// 2. 初期盤面の生成（条件「偶数コインの上限 < すぐ右の奇数コインの上限」を満たす）
 function initGame() {
   // ランダムにコインのマス位置を決める（左端0番は最低1つ空けるように配置すると遊びやすい）
   let positions = [];
@@ -36,12 +34,12 @@ function initGame() {
   for (let i = numCoins - 1; i >= 0; i--) {
     const rankFromRight = numCoins - i; // 右から1番目, 2番目...
     if (rankFromRight % 2 === 1) {
-      // 奇数コイン：1〜3のランダムな上限
-      limits[i] = Math.floor(Math.random() * 3) + 1;
+      // 奇数コイン：2〜3（1にすると左の偶数コインが「未満」を満たせなくなるため下限2）
+      limits[i] = Math.floor(Math.random() * 2) + 2;
     } else {
-      // 偶数コイン：すぐ右の奇数コイン（limits[i + 1]）以下の上限にする
+      // 偶数コイン：1〜rightLimit-1（すぐ右の奇数コイン未満）
       const rightLimit = limits[i + 1];
-      limits[i] = Math.floor(Math.random() * rightLimit) + 1;
+      limits[i] = Math.floor(Math.random() * (rightLimit - 1)) + 1;
     }
   }
 
